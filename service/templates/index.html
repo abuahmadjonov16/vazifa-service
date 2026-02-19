@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Barcha xizmatlar</h1>
+
+{% for service in services %}
+    <hr>
+    <h3>{{ service.title }}</h3>
+    <p>Kategoriya: {{ service.category.title }}</p>
+    <p>Mechanic: {{ service.mechanic.full_name }}</p>
+    <p>Narxi: {{ service.price }}</p>
+
+    <a href="/service/{{ service.id }}/">Batafsil</a>
+{% endfor %}
+
+
+
+<h2>Category boyicha xizmatlar</h2>
+
+{% for service in services %}
+    <p>{{ service.title }} - {{ service.price }}</p>
+{% endfor %}
+
+
+
+<h1>{{ mechanic.full_name }} bajaradigan xizmatlar</h1>
+
+{% if mechanic.experience_year >= 3 %}
+     Tajribali mutaxassis
+{% endif %}
+
+{% for service in services %}
+    <p>{{ service.title }}</p>
+{% endfor %}
+
+</body>
+</html>

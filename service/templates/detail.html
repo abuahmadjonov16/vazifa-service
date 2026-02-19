@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{ service.title }}</h1>
+
+<p>{{ service.description }}</p>
+<p>Narxi: {{ service.price }}</p>
+<p>Davomiyligi: {{ service.duration }} daqiqa</p>
+<p>Mechanic: {{ service.mechanic.full_name }}</p>
+
+<h3>Shu mechanicning boshqa xizmatlari:</h3>
+
+{% for s in other_services %}
+    <p>{{ s.title }}</p>
+{% endfor %}
+
+
+<h1>{{ mechanic.full_name }}</h1>
+
+<p>Tajriba: {{ mechanic.experience_year }} yil</p>
+<p>Telefon: {{ mechanic.phone }}</p>
+<p>Faol: {{ mechanic.is_active }}</p>
+
+<h3>Barcha xizmatlari ({{ count }})</h3>
+
+{% for service in services %}
+    <p>{{ service.title }}</p>
+{% endfor %}
+
+</body>
+</html>
